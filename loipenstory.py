@@ -45,7 +45,7 @@ def kennung(datum, zeilen):
     return hashlib.sha256('\n'.join([datum] + zeilen).encode()).hexdigest()
 
 def ist_gespurt(text):
-    """Loipenfoto nur, wenn es eindeutig dasteht. Im Zweifel die neutrale rote Vorlage."""
+    """Loipenfoto nur, wenn es eindeutig dasteht. Im Zweifel das neutrale Winterfoto."""
     for satz in re.split(r'(?<=[.!?])\s+', text):
         if re.search(r'\bgespurt\b', satz, re.I) and not re.search(
             r'\b(sobald|wenn|falls|nicht|noch|kein\w*|leider|gesperrt|wird|werden|morgen|haben seht)\b', satz, re.I):
